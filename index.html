@@ -17,6 +17,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- html2pdf.js untuk Simpan PDF Langsung -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         // Utilitas pemrosesan transparansi & fallback Google Drive yang harus siap sebelum <img> dimuat
         function removeWhiteEdgesToDataUrl(sourceUrl, callback) {
@@ -120,6 +121,7 @@
             .no-print { display: none !important; }
         }
     </style>
+
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
@@ -1243,6 +1245,11 @@
         // =========================================================================
         // 2. DATA 20 INDIKATOR INOVASI 2026 (SESUAI DOKUMEN RESMI 2026)
         // =========================================================================
+        const SUPABASE_URL = 'https://cfyrblcmvpmuyrbcslyw.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmeXJibGNtdnBtdXlyYmNzbHl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNzA5NjEsImV4cCI6MjExMzc0Njk2MX0.iAEXeJaOTRqFw3Rli5WrrvPZEmUgHowr-ExO5HGZR68';
+        const supabaseClient = (typeof supabase !== 'undefined')
+            ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
         const INDICATORS_2026 = [
             {
                 id: 1,
